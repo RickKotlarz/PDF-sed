@@ -109,8 +109,30 @@ pdfsed.py in.pdf "old" "new" [out.pdf]
 - The original file is never overwritten. If you pass the same path for input
   and output, the result is written to `<name>_edited.pdf` instead.
 - Matching is literal and case-sensitive, like `sed 's/old/new/g'` without regex.
+  Type the search text exactly as it appears in the PDF: `"Acme"` won't match
+  `ACME`. The replacement is written exactly as you type it. If a run reports
+  `0 replacement(s)`, a capitalization mismatch is the usual cause.
 - Every occurrence on every page is replaced.
 - Put quotes around any text that contains spaces.
+
+### Whole-word matching
+
+By default the search text matches anywhere, including inside longer words:
+`"test"` also changes `testing`, `retest` and `contest`.
+
+To match whole words only, put a space before and after the search text:
+
+```zsh
+python3 pdfsed.py report.pdf " test " "exam"
+```
+
+This changes `test` but leaves `testing`, `retest` and `contest` alone. It still
+matches at the start or end of a line and next to punctuation, such as
+`test.` or `(test)`. The surrounding spaces in the PDF are never changed, so you
+don't need spaces around the replacement text.
+
+A space on one side only sets a boundary on that side: `" test"` skips
+`retest` but still changes the start of `testing`.
 
 ### Example output
 
