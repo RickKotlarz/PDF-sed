@@ -179,17 +179,6 @@ used.
   text are not carried over.
 - Type3 fonts can't be reused and always fall back.
 
-## Files
-
-| File | Purpose |
-|---|---|
-| `pdfsed.py` | The script |
-| `.gitignore` | Keeps PDFs, virtual environments and macOS files out of the repo |
-
-## License
-
-Add a license of your choice (for example MIT) before publishing.
-
 ## Alternative Python installs
 
 The python.org installer is the recommended way to get Python. These options
